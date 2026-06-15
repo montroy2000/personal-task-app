@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Tasks</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="app-header" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Local-first planner</p>
+          <h1 id="app-title">Personal Tasks</h1>
+        </div>
+        <div class="today" aria-label="Today">
+          <span id="weekday"></span>
+          <strong id="dateLabel"></strong>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Task summary">
+        <article>
+          <span id="openCount">0</span>
+          <p>Open</p>
+        </article>
+        <article>
+          <span id="todayCount">0</span>
+          <p>Today</p>
+        </article>
+        <article>
+          <span id="overdueCount">0</span>
+          <p>Overdue</p>
+        </article>
+        <article>
+          <span id="doneCount">0</span>
+          <p>Done</p>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <div class="field title-field">
+            <label for="taskTitle">Task</label>
+            <input id="taskTitle" name="title" type="text" maxlength="120" placeholder="Capture the next concrete action" required>
+          </div>
+
+          <div class="field">
+            <label for="taskDue">Due</label>
+            <input id="taskDue" name="due" type="date">
+          </div>
+
+          <div class="field">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority" name="priority">
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          <div class="field notes-field">
+            <label for="taskNotes">Notes</label>
+            <textarea id="taskNotes" name="notes" rows="3" maxlength="500" placeholder="Context, links, or definition of done"></textarea>
+          </div>
+
+          <button class="primary-action" type="submit">Add task</button>
+        </form>
+
+        <section class="list-panel" aria-label="Task list">
+          <div class="toolbar">
+            <div class="search">
+              <label for="searchInput">Search</label>
+              <input id="searchInput" type="search" placeholder="Search tasks">
+            </div>
+            <div class="actions">
+              <button id="exportButton" type="button">Export</button>
+              <label class="import-button" for="importInput">Import</label>
+              <input id="importInput" type="file" accept="application/json">
+              <button id="clearDoneButton" type="button">Clear done</button>
+            </div>
+          </div>
+
+          <div class="filters" role="tablist" aria-label="Task filters">
+            <button class="filter active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter" type="button" data-filter="today" role="tab" aria-selected="false">Today</button>
+            <button class="filter" type="button" data-filter="upcoming" role="tab" aria-selected="false">Upcoming</button>
+            <button class="filter" type="button" data-filter="overdue" role="tab" aria-selected="false">Overdue</button>
+            <button class="filter" type="button" data-filter="done" role="tab" aria-selected="false">Done</button>
+          </div>
+
+          <div id="taskList" class="task-list" aria-live="polite"></div>
+          <p id="emptyState" class="empty-state">No tasks here yet.</p>
+        </section>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <article class="task-card">
+        <label class="check-wrap">
+          <input type="checkbox" class="task-check">
+          <span></span>
+        </label>
+        <div class="task-content">
+          <div class="task-topline">
+            <h2></h2>
+            <span class="priority-pill"></span>
+          </div>
+          <p class="task-notes"></p>
+          <div class="task-meta">
+            <span class="due-label"></span>
+            <span class="created-label"></span>
+          </div>
+        </div>
+        <div class="task-actions">
+          <button class="edit-task" type="button">Edit</button>
+          <button class="delete-task" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "personal-task-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local-first personal task app that runs as a static site.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 4173",
+    "check": "npm test"
+  },
+  "keywords": [
+    "tasks",
+    "todo",
+    "local-first",
+    "github-pages"
+  ],
+  "license": "MIT"
+}
